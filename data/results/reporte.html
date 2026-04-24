@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplicación de Matrices Grandes – Resultados</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #222; }
+  header { background: #002855; color: white; padding: 22px 40px; }
+  header h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  header p  { font-size: 0.9rem; opacity: 0.8; }
+  .container { max-width: 1150px; margin: 28px auto; padding: 0 20px; }
+  .card { background: white; border-radius: 10px;
+          box-shadow: 0 2px 10px rgba(0,0,0,.09);
+          padding: 26px; margin-bottom: 28px; }
+  .card h2 { font-size: 1.1rem; color: #002855; margin-bottom: 6px;
+             border-bottom: 2px solid #002855; padding-bottom: 8px; }
+  .note { font-size:.82rem; color:#666; margin-bottom:14px; font-style:italic; }
+  .chart-wrap { position: relative; height: 400px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 0.88rem; }
+  th { background: #002855; color: white; padding: 9px 12px; text-align: left; }
+  td { padding: 8px 12px; border-bottom: 1px solid #e8e8e8; }
+  tr:nth-child(even) td { background: #f7f8fb; }
+  tr:hover td { background: #eaf1fb; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:12px;
+           font-size:.76rem; font-weight:600; }
+  .fast  { background:#d4edda; color:#155724; }
+  .slow  { background:#f8d7da; color:#721c24; }
+  .comp  { background:#dde8f5; color:#002855; }
+  footer { text-align:center; padding:18px; font-size:.8rem; color:#999; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Multiplicación de Matrices Grandes</h1>
+  <p>Universidad del Quindío – Ingeniería de Sistemas y Computación | Seguimiento 2</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>Caso1 — Matrices 128×128</h2>
+<p class="note">Ordenado de mayor a menor tiempo. Promedio de 8 ejecución(es). Colores: 🟥 más lento → 🟨 → 🟩 más rápido.</p>
+<div class="chart-wrap"><canvas id="chart_Caso1"></canvas></div>
+<table><thead><tr><th>Rank</th><th>Algoritmo</th><th>Tiempo prom. (ms)</th><th></th></tr></thead><tbody>
+<tr><td>1</td><td>III5_EnhParBlock_RowCol</td><td>60.17</td><td><span class="badge slow">✗ más lento</span></td></tr>
+<tr><td>2</td><td>III4_ParBlock_RowCol</td><td>43.05</td><td></td></tr>
+<tr><td>3</td><td>IV5_EnhParBlock_RowRow</td><td>38.06</td><td></td></tr>
+<tr><td>4</td><td>IV3_SeqBlock_RowRow</td><td>35.16</td><td></td></tr>
+<tr><td>5</td><td>IV4_ParBlock_RowRow</td><td>33.94</td><td></td></tr>
+<tr><td>6</td><td>V3_SeqBlock_ColCol</td><td>30.63</td><td></td></tr>
+<tr><td>7</td><td>V4_ParBlock_ColCol</td><td>30.35</td><td></td></tr>
+<tr><td>8</td><td>III3_SeqBlock_RowCol</td><td>28.48</td><td></td></tr>
+<tr><td>9</td><td>NaivOnArray</td><td>24.97</td><td></td></tr>
+<tr><td>10</td><td>StrassenNaiv</td><td>23.83</td><td></td></tr>
+<tr><td>11</td><td>WinogradOriginal</td><td>23.74</td><td></td></tr>
+<tr><td>12</td><td>NaivLoopUnrollingFour</td><td>21.66</td><td></td></tr>
+<tr><td>13</td><td>NaivLoopUnrollingTwo</td><td>17.68</td><td></td></tr>
+<tr><td>14</td><td>WinogradScaled</td><td>16.73</td><td></td></tr>
+<tr><td>15</td><td>StrassenWinograd</td><td>8.83</td><td><span class="badge fast">✓ más rápido</span></td></tr>
+</tbody></table>
+</div>
+<div class="card">
+<h2>Caso2 — Matrices 1024×1024</h2>
+<p class="note">Ordenado de mayor a menor tiempo. Promedio de 4 ejecución(es). Colores: 🟥 más lento → 🟨 → 🟩 más rápido.</p>
+<div class="chart-wrap"><canvas id="chart_Caso2"></canvas></div>
+<table><thead><tr><th>Rank</th><th>Algoritmo</th><th>Tiempo prom. (ms)</th><th></th></tr></thead><tbody>
+<tr><td>1</td><td>NaivLoopUnrollingTwo</td><td>9030.90</td><td><span class="badge slow">✗ más lento</span></td></tr>
+<tr><td>2</td><td>NaivOnArray</td><td>8409.96</td><td></td></tr>
+<tr><td>3</td><td>NaivLoopUnrollingFour</td><td>8212.42</td><td></td></tr>
+<tr><td>4</td><td>WinogradScaled</td><td>7759.44</td><td></td></tr>
+<tr><td>5</td><td>WinogradOriginal</td><td>7679.60</td><td></td></tr>
+<tr><td>6</td><td>V3_SeqBlock_ColCol</td><td>3321.17</td><td></td></tr>
+<tr><td>7</td><td>III3_SeqBlock_RowCol</td><td>1614.77</td><td></td></tr>
+<tr><td>8</td><td>V4_ParBlock_ColCol</td><td>1091.71</td><td></td></tr>
+<tr><td>9</td><td>III5_EnhParBlock_RowCol</td><td>1019.06</td><td></td></tr>
+<tr><td>10</td><td>IV3_SeqBlock_RowRow</td><td>878.64</td><td></td></tr>
+<tr><td>11</td><td>IV5_EnhParBlock_RowRow</td><td>675.72</td><td></td></tr>
+<tr><td>12</td><td>III4_ParBlock_RowCol</td><td>559.15</td><td></td></tr>
+<tr><td>13</td><td>StrassenNaiv</td><td>536.76</td><td></td></tr>
+<tr><td>14</td><td>StrassenWinograd</td><td>482.97</td><td></td></tr>
+<tr><td>15</td><td>IV4_ParBlock_RowRow</td><td>261.27</td><td><span class="badge fast">✓ más rápido</span></td></tr>
+</tbody></table>
+</div>
+<div class="card">
+<h2>Comparativa general – Caso 1 vs Caso 2 (promedios)</h2>
+<p class="note">Ordenado de mayor a menor por suma de tiempos de ambos casos.</p>
+<div class="chart-wrap"><canvas id="chartComp"></canvas></div>
+</div>
+<div class="card">
+<h2>Órdenes de Complejidad</h2>
+<table>
+<thead><tr><th>#</th><th>Algoritmo</th><th>Complejidad</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>NaivOnArray</td><td><span class="badge comp">O(n³)</span></td><td>Triple bucle estándar fila×columna</td></tr>
+<tr><td>2</td><td>NaivLoopUnrollingTwo</td><td><span class="badge comp">O(n³)</span></td><td>Desenrollado ×2 en bucle interno</td></tr>
+<tr><td>3</td><td>NaivLoopUnrollingFour</td><td><span class="badge comp">O(n³)</span></td><td>Desenrollado ×4 en bucle interno</td></tr>
+<tr><td>4</td><td>WinogradOriginal</td><td><span class="badge comp">O(n³)</span></td><td>Precálculo de factores, ~n³/2 multiplicaciones</td></tr>
+<tr><td>5</td><td>WinogradScaled</td><td><span class="badge comp">O(n³)</span></td><td>Winograd con factor de escala numérica</td></tr>
+<tr><td>6</td><td>StrassenNaiv</td><td><span class="badge comp">O(n^2.807)</span></td><td>Divide y vencerás, 7 productos recursivos</td></tr>
+<tr><td>7</td><td>StrassenWinograd</td><td><span class="badge comp">O(n^2.807)</span></td><td>Strassen optimizado: 15 sumas en vez de 18</td></tr>
+<tr><td>8</td><td>III.3 Seq Block Row×Col</td><td><span class="badge comp">O(n³)</span></td><td>Bloques secuenciales, mejor localidad de caché</td></tr>
+<tr><td>9</td><td>III.4 Par Block Row×Col</td><td><span class="badge comp">O(n³/p)</span></td><td>Bloques paralelos con p hilos (ForkJoin)</td></tr>
+<tr><td>10</td><td>III.5 Enh Par Block Row×Col</td><td><span class="badge comp">O(n³/p)</span></td><td>2 hilos explícitos, mitad de filas cada uno</td></tr>
+<tr><td>11</td><td>IV.3 Seq Block Row×Row</td><td><span class="badge comp">O(n³)</span></td><td>Bloques secuenciales, acceso fila×fila</td></tr>
+<tr><td>12</td><td>IV.4 Par Block Row×Row</td><td><span class="badge comp">O(n³/p)</span></td><td>Bloques paralelos, acceso fila×fila</td></tr>
+<tr><td>13</td><td>IV.5 Enh Par Block Row×Row</td><td><span class="badge comp">O(n³/p)</span></td><td>2 hilos explícitos, acceso fila×fila</td></tr>
+<tr><td>14</td><td>V.3 Seq Block Col×Col</td><td><span class="badge comp">O(n³)</span></td><td>Bloques secuenciales, acceso columna×columna</td></tr>
+<tr><td>15</td><td>V.4 Par Block Col×Col</td><td><span class="badge comp">O(n³/p)</span></td><td>Bloques paralelos, acceso columna×columna</td></tr>
+</tbody></table>
+</div>
+<script>
+function rankColor(rank, total) {
+  const ratio = rank / (total - 1);
+  const r = Math.round(210 - ratio * 170);
+  const g = Math.round(40  + ratio * 170);
+  return 'rgba(' + r + ',' + g + ',60,0.85)';
+}
+
+new Chart(document.getElementById('chart_Caso1'), {
+  type: 'bar',
+  data: {
+    labels: ['10. III.5 Enhanced Parallel Block RC', '9. III.4 Parallel Block RC', '13. IV.5 Enhanced Parallel Block RR', '11. IV.3 Sequential block RR', '12. IV.4 Parallel Block RR', '14. V.3 Sequential block CC', '15. V.4 Parallel Block CC', '8. III.3 Sequential block RC', '1. NaivOnArray', '6. StrassenNaiv', '4. WinogradOriginal', '3. NaivLoopUnrollingFour', '2. NaivLoopUnrollingTwo', '5. WinogradScaled', '7. StrassenWinograd'],
+    datasets: [{ label: 'Tiempo promedio (ms)',
+      data: [60.17, 43.05, 38.06, 35.16, 33.94, 30.63, 30.35, 28.48, 24.97, 23.83, 23.74, 21.66, 17.68, 16.73, 8.83],
+      backgroundColor: Array.from({length:15}, (_,i) => rankColor(i, 15)),
+      borderWidth: 0 }]
+  },
+  options: { responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{display:false},
+      title:{display:true, text:'Caso1 – Tiempo promedio por algoritmo (mayor a menor)', font:{size:13}} },
+    scales: {
+      y:{ title:{display:true, text:'ms'}, beginAtZero:true },
+      x:{ ticks:{maxRotation:42, minRotation:30} } } }
+});
+
+new Chart(document.getElementById('chart_Caso2'), {
+  type: 'bar',
+  data: {
+    labels: ['2. NaivLoopUnrollingTwo', '1. NaivOnArray', '3. NaivLoopUnrollingFour', '5. WinogradScaled', '4. WinogradOriginal', '14. V.3 Sequential block CC', '8. III.3 Sequential block RC', '15. V.4 Parallel Block CC', '10. III.5 Enhanced Parallel Block RC', '11. IV.3 Sequential block RR', '13. IV.5 Enhanced Parallel Block RR', '9. III.4 Parallel Block RC', '6. StrassenNaiv', '7. StrassenWinograd', '12. IV.4 Parallel Block RR'],
+    datasets: [{ label: 'Tiempo promedio (ms)',
+      data: [9030.90, 8409.96, 8212.42, 7759.44, 7679.60, 3321.17, 1614.77, 1091.71, 1019.06, 878.64, 675.72, 559.15, 536.76, 482.97, 261.27],
+      backgroundColor: Array.from({length:15}, (_,i) => rankColor(i, 15)),
+      borderWidth: 0 }]
+  },
+  options: { responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{display:false},
+      title:{display:true, text:'Caso2 – Tiempo promedio por algoritmo (mayor a menor)', font:{size:13}} },
+    scales: {
+      y:{ title:{display:true, text:'ms'}, beginAtZero:true },
+      x:{ ticks:{maxRotation:42, minRotation:30} } } }
+});
+
+new Chart(document.getElementById('chartComp'), {
+  type: 'bar',
+  data: {
+    labels: ['2. NaivLoopUnrollingTwo', '1. NaivOnArray', '3. NaivLoopUnrollingFour', '5. WinogradScaled', '4. WinogradOriginal', '14. V.3 Sequential block CC', '8. III.3 Sequential block RC', '15. V.4 Parallel Block CC', '10. III.5 Enhanced Parallel Block RC', '11. IV.3 Sequential block RR', '13. IV.5 Enhanced Parallel Block RR', '9. III.4 Parallel Block RC', '6. StrassenNaiv', '7. StrassenWinograd', '12. IV.4 Parallel Block RR'],
+    datasets: [
+      { label: 'Caso1', backgroundColor: '#00285580', borderColor: '#002855', borderWidth:1, data: [17.68, 24.97, 21.66, 16.73, 23.74, 30.63, 28.48, 30.35, 60.17, 35.16, 38.06, 43.05, 23.83, 8.83, 33.94] },
+      { label: 'Caso2', backgroundColor: '#e05c0080', borderColor: '#e05c00', borderWidth:1, data: [9030.90, 8409.96, 8212.42, 7759.44, 7679.60, 3321.17, 1614.77, 1091.71, 1019.06, 878.64, 675.72, 559.15, 536.76, 482.97, 261.27] }
+    ]
+  },
+  options: { responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{position:'top'},
+      title:{display:true, text:'Comparativa Caso 1 vs Caso 2 (mayor a menor por suma)', font:{size:13}} },
+    scales: { y:{title:{display:true,text:'ms'}, beginAtZero:true},
+              x:{ticks:{maxRotation:40,minRotation:30}} } }
+});
+</script>
+<footer>Universidad del Quindío – Ingeniería de Sistemas y Computación</footer>
+</div></body></html>
